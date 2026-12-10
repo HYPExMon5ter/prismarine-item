@@ -19,7 +19,7 @@ function slotCodec (version) {
   }
 }
 
-for (const version of ['1.20.5', '1.21.4', '1.21.5', '1.21.11', '26.3']) {
+for (const version of ['1.20.5', '1.21.4', '1.21.5', '1.21.11', '26.3', '26.4']) {
   describe(`component-backed item edits ${version}`, () => {
     const registry = require('prismarine-registry')(version)
     const Item = require('prismarine-item')(registry)

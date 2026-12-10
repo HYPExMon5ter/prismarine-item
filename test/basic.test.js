@@ -721,7 +721,7 @@ describe('custom_data component exposed as item.nbt (1.20.5+)', () => {
     RepairCost: nbt.int(3)
   })
 
-  for (const version of ['1.20.5', '1.21.4', '26.1']) {
+  for (const version of ['1.20.5', '1.21.4', '26.1', '26.4']) {
     describe(version, () => {
       const Item = require('prismarine-item')(version)
       const bannerId = require('prismarine-registry')(version).itemsByName.green_banner.id
