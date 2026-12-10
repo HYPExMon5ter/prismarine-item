@@ -11,8 +11,7 @@ A fork of [PrismarineJS/prismarine-item](https://github.com/PrismarineJS/prismar
  * `item.enchants` is the documented `{ name, lvl }[]`, for tools and enchanted books. It was the raw component, which made `prismarine-block`'s dig time throw for enchanted tools.
  * Setting `enchants`, `repairCost`, `customName` or `customLore` changes the item sent to the server. These edits were dropped.
 
-On Bedrock 1.16.201 to 1.26.60, `Item.toNotch` writes items each version can read: it had no item id on 1.16.201 and 1.16.210, sent air as an item, and broke items with adventure mode block lists or without a stack id. On 1.26.20 and 1.26.30 a stack id is `{ type, id }` in the packets that use the new item format, so keep the one the server sent.
-
+On Bedrock 1.16.201 to 1.26.60, `Item.toNotch` writes items each version can read: it had no item id on 1.16.201 and 1.16.210, sent air as an item, and broke items with adventure mode block lists or without a stack id. Servers from 1.21.60 on send the item ids in the `item_registry` packet, which `prismarine-registry` expects in `start_game`: `registry.handleStartGame({ ...startGame, itemstates: itemRegistry.itemstates })`.
 ## Usage
 
 ```js

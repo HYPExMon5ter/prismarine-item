@@ -68,8 +68,8 @@ for (const { minecraftVersion } of versions) {
 
     if (!usesAuxValue) {
       it('sends a stack id only when there is one', () => {
-        expect(Item.toNotch(make('stick'))).toMatchObject({ has_stack_id: true, stack_id: expect.any(Number) })
-        expect(Item.toNotch(make('stick'), false)).toMatchObject({ has_stack_id: 0, stack_id: undefined })
+        expect(Item.toNotch(make('stick'))).toMatchObject({ has_stack_id: true, stack_id_type: 'item_stack_net_id', stack_id: expect.any(Number) })
+        expect(Item.toNotch(make('stick'), false)).toMatchObject({ has_stack_id: 0, stack_id_type: undefined, stack_id: undefined })
         const item = Item.fromNotch(Item.toNotch(make('stick'), false))
         expect(Item.toNotch(item)).toMatchObject({ has_stack_id: 0, stack_id: undefined })
       })

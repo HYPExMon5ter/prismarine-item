@@ -195,6 +195,7 @@ function loader (registryOrVersion) {
             count: item.count,
             metadata: item.metadata,
             has_stack_id: hasStackId || 0, // a byte until 1.26.20, where false would not be taken as 0
+            stack_id_type: hasStackId ? 'item_stack_net_id' : undefined, // only written on 1.26.20 and 1.26.30
             stack_id: hasStackId ? item.stackId : undefined,
             block_runtime_id: 0,
             extra
