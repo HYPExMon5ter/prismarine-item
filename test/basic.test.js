@@ -164,49 +164,53 @@ describe('get Item.enchants', () => {
     })
   })
   describe('bedrock_1.17.10 test', () => {
-    const Item = require('prismarine-item')('bedrock_1.17.10')
+    const registry = require('prismarine-registry')('bedrock_1.17.10')
+    const Item = require('prismarine-item')(registry)
+    const itemId = name => registry.itemsByName[name].id
 
     it('stone sword (unenchanted)', () => {
-      const item = Item.fromNotch({ network_id: 704, count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: false, can_place_on: [], can_destroy: [] } })
+      const item = Item.fromNotch({ network_id: itemId('stone_sword'), count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: false, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       expect(enchs).toStrictEqual([])
     })
     it('unbreaking 1 iron pickaxe', () => {
-      const item = Item.fromNotch({ network_id: 716, count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 17 }, lvl: { type: 'short', value: 1 } }] } } } } }, can_place_on: [], can_destroy: [] } })
+      const item = Item.fromNotch({ network_id: itemId('iron_pickaxe'), count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 17 }, lvl: { type: 'short', value: 1 } }] } } } } }, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       expect(enchs).toStrictEqual([{ lvl: 1, name: 'unbreaking' }])
     })
     it('efficiency 5 diamond shovel', () => {
-      const item = Item.fromNotch({ network_id: 720, count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 15 }, lvl: { type: 'short', value: 5 } }] } } } } }, can_place_on: [], can_destroy: [] } })
+      const item = Item.fromNotch({ network_id: itemId('diamond_shovel'), count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 15 }, lvl: { type: 'short', value: 5 } }] } } } } }, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       expect(enchs).toStrictEqual([{ lvl: 5, name: 'efficiency' }])
     })
     it('protection 4, mending diamond leggings', () => {
-      const item = Item.fromNotch({ network_id: 752, count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 0 }, lvl: { type: 'short', value: 4 } }, { id: { type: 'short', value: 26 }, lvl: { type: 'short', value: 1 } }] } } } } }, can_place_on: [], can_destroy: [] } })
+      const item = Item.fromNotch({ network_id: itemId('diamond_leggings'), count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 0 }, lvl: { type: 'short', value: 4 } }, { id: { type: 'short', value: 26 }, lvl: { type: 'short', value: 1 } }] } } } } }, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       expect(enchs).toStrictEqual([{ lvl: 4, name: 'protection' }, { lvl: 1, name: 'mending' }])
     })
   })
   describe('bedrock_1.19.1 test', () => {
-    const Item = require('prismarine-item')('bedrock_1.19.1')
+    const registry = require('prismarine-registry')('bedrock_1.19.1')
+    const Item = require('prismarine-item')(registry)
+    const itemId = name => registry.itemsByName[name].id
 
     it('iron hoe (unenchanted)', () => {
-      const item = Item.fromNotch({ network_id: 754, count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: false, can_place_on: [], can_destroy: [] } })
+      const item = Item.fromNotch({ network_id: itemId('iron_hoe'), count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: false, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       expect(enchs).toStrictEqual([])
     })
     it('silk touch stone axe', () => {
-      const item = Item.fromNotch({ network_id: 743, count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 16 }, lvl: { type: 'short', value: 1 } }] } } } } }, can_place_on: [], can_destroy: [] } })
+      const item = Item.fromNotch({ network_id: itemId('stone_axe'), count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 16 }, lvl: { type: 'short', value: 1 } }] } } } } }, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       expect(enchs).toStrictEqual([{ lvl: 1, name: 'silk_touch' }])
     })
     it('lure 3 fishing rod', () => {
-      const item = Item.fromNotch({ network_id: 836, count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 24 }, lvl: { type: 'short', value: 3 } }] } } } } }, can_place_on: [], can_destroy: [] } })
+      const item = Item.fromNotch({ network_id: itemId('fishing_rod'), count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 24 }, lvl: { type: 'short', value: 3 } }] } } } } }, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       expect(enchs).toStrictEqual([{ lvl: 3, name: 'lure' }])
     })
     it('fire prot 3, unbreaking 2, respiration 3 diamond helmet', () => {
-      const item = Item.fromNotch({ network_id: 786, count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 1 }, lvl: { type: 'short', value: 3 } }, { id: { type: 'short', value: 17 }, lvl: { type: 'short', value: 2 } }, { id: { type: 'short', value: 6 }, lvl: { type: 'short', value: 3 } }] } } } } }, can_place_on: [], can_destroy: [] } })
+      const item = Item.fromNotch({ network_id: itemId('diamond_helmet'), count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 1 }, lvl: { type: 'short', value: 3 } }, { id: { type: 'short', value: 17 }, lvl: { type: 'short', value: 2 } }, { id: { type: 'short', value: 6 }, lvl: { type: 'short', value: 3 } }] } } } } }, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       expect(enchs).toStrictEqual([{ lvl: 3, name: 'fire_protection' }, { lvl: 2, name: 'unbreaking' }, { lvl: 3, name: 'respiration' }])
     })
@@ -351,33 +355,34 @@ describe('set item.enchants', () => {
   describe('bedrock_1.17.10 test', () => {
     const registry = require('prismarine-registry')('bedrock_1.17.10')
     const Item = require('prismarine-item')(registry)
+    const itemId = name => registry.itemsByName[name].id
 
     it('unenchanted stone sword', () => {
-      const newItem = new Item(704, 1, undefined, undefined, 0, true)
-      const item = Item.fromNotch({ network_id: 704, count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: false, can_place_on: [], can_destroy: [] } })
+      const newItem = new Item(itemId('stone_sword'), 1, undefined, undefined, 0, true)
+      const item = Item.fromNotch({ network_id: itemId('stone_sword'), count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: false, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       newItem.enchants = enchs
       expect(newItem).toStrictEqual(item)
     })
     it('unbreaking 1 iron pickaxe', () => {
-      const newItem = new Item(716, 1, undefined, undefined, 1, true)
-      const item = Item.fromNotch({ network_id: 716, count: 1, metadata: 0, stack_id: 1, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 17 }, lvl: { type: 'short', value: 1 } }] } }, RepairCost: { type: 'int', value: 3 } } } }, can_place_on: [], can_destroy: [] } })
+      const newItem = new Item(itemId('iron_pickaxe'), 1, undefined, undefined, 1, true)
+      const item = Item.fromNotch({ network_id: itemId('iron_pickaxe'), count: 1, metadata: 0, stack_id: 1, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 17 }, lvl: { type: 'short', value: 1 } }] } }, RepairCost: { type: 'int', value: 3 } } } }, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       newItem.enchants = enchs
       newItem.repairCost = 3
       expect(newItem).toStrictEqual(item)
     })
     it('efficiency 5 diamond shovel', () => {
-      const newItem = new Item(720, 1, undefined, undefined, 2, true)
-      const item = Item.fromNotch({ network_id: 720, count: 1, metadata: 0, stack_id: 2, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 15 }, lvl: { type: 'short', value: 5 } }] } }, RepairCost: { type: 'int', value: 2 } } } }, can_place_on: [], can_destroy: [] } })
+      const newItem = new Item(itemId('diamond_shovel'), 1, undefined, undefined, 2, true)
+      const item = Item.fromNotch({ network_id: itemId('diamond_shovel'), count: 1, metadata: 0, stack_id: 2, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 15 }, lvl: { type: 'short', value: 5 } }] } }, RepairCost: { type: 'int', value: 2 } } } }, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       newItem.enchants = enchs
       newItem.repairCost = 2
       expect(newItem).toStrictEqual(item)
     })
     it('protection 4, mending diamond leggings', () => {
-      const newItem = new Item(752, 1, undefined, undefined, 3, true)
-      const item = Item.fromNotch({ network_id: 752, count: 1, metadata: 0, stack_id: 3, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 0 }, lvl: { type: 'short', value: 4 } }, { id: { type: 'short', value: 26 }, lvl: { type: 'short', value: 1 } }] } }, RepairCost: { type: 'int', value: 3 } } } }, can_place_on: [], can_destroy: [] } })
+      const newItem = new Item(itemId('diamond_leggings'), 1, undefined, undefined, 3, true)
+      const item = Item.fromNotch({ network_id: itemId('diamond_leggings'), count: 1, metadata: 0, stack_id: 3, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 0 }, lvl: { type: 'short', value: 4 } }, { id: { type: 'short', value: 26 }, lvl: { type: 'short', value: 1 } }] } }, RepairCost: { type: 'int', value: 3 } } } }, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       newItem.enchants = enchs
       newItem.repairCost = 3
@@ -385,34 +390,36 @@ describe('set item.enchants', () => {
     })
   })
   describe('bedrock_1.19.1 test', () => {
-    const Item = require('prismarine-item')('bedrock_1.19.1')
+    const registry = require('prismarine-registry')('bedrock_1.19.1')
+    const Item = require('prismarine-item')(registry)
+    const itemId = name => registry.itemsByName[name].id
 
     it('unenchanted iron hoe', () => {
-      const newItem = new Item(754, 1, undefined, undefined, 0, true)
-      const item = Item.fromNotch({ network_id: 754, count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: false, can_place_on: [], can_destroy: [] } })
+      const newItem = new Item(itemId('iron_hoe'), 1, undefined, undefined, 0, true)
+      const item = Item.fromNotch({ network_id: itemId('iron_hoe'), count: 1, metadata: 0, stack_id: 0, has_stack_id: true, extra: { has_nbt: false, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       newItem.enchants = enchs
       expect(newItem).toStrictEqual(item)
     })
     it('silk touch stone axe', () => {
-      const newItem = new Item(743, 1, undefined, undefined, 1, true)
-      const item = Item.fromNotch({ network_id: 743, count: 1, metadata: 0, stack_id: 1, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 16 }, lvl: { type: 'short', value: 1 } }] } }, RepairCost: { type: 'int', value: 1 } } } }, can_place_on: [], can_destroy: [] } })
+      const newItem = new Item(itemId('stone_axe'), 1, undefined, undefined, 1, true)
+      const item = Item.fromNotch({ network_id: itemId('stone_axe'), count: 1, metadata: 0, stack_id: 1, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 16 }, lvl: { type: 'short', value: 1 } }] } }, RepairCost: { type: 'int', value: 1 } } } }, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       newItem.enchants = enchs
       newItem.repairCost = 1
       expect(newItem).toStrictEqual(item)
     })
     it('lure 3 fishing rod', () => {
-      const newItem = new Item(836, 1, undefined, undefined, 2, true)
-      const item = Item.fromNotch({ network_id: 836, count: 1, metadata: 0, stack_id: 2, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 24 }, lvl: { type: 'short', value: 3 } }] } }, RepairCost: { type: 'int', value: 2 } } } }, can_place_on: [], can_destroy: [] } })
+      const newItem = new Item(itemId('fishing_rod'), 1, undefined, undefined, 2, true)
+      const item = Item.fromNotch({ network_id: itemId('fishing_rod'), count: 1, metadata: 0, stack_id: 2, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 24 }, lvl: { type: 'short', value: 3 } }] } }, RepairCost: { type: 'int', value: 2 } } } }, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       newItem.enchants = enchs
       newItem.repairCost = 2
       expect(newItem).toStrictEqual(item)
     })
     it('fire prot 3, unbreaking 2, respiration 3 diamond helmet', () => {
-      const newItem = new Item(786, 1, undefined, undefined, 3, true)
-      const item = Item.fromNotch({ network_id: 786, count: 1, metadata: 0, stack_id: 3, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 1 }, lvl: { type: 'short', value: 3 } }, { id: { type: 'short', value: 17 }, lvl: { type: 'short', value: 2 } }, { id: { type: 'short', value: 6 }, lvl: { type: 'short', value: 3 } }] } }, RepairCost: { type: 'int', value: 3 } } } }, can_place_on: [], can_destroy: [] } })
+      const newItem = new Item(itemId('diamond_helmet'), 1, undefined, undefined, 3, true)
+      const item = Item.fromNotch({ network_id: itemId('diamond_helmet'), count: 1, metadata: 0, stack_id: 3, has_stack_id: true, extra: { has_nbt: true, nbt: { version: 1, nbt: { name: '', type: 'compound', value: { ench: { type: 'list', value: { type: 'compound', value: [{ id: { type: 'short', value: 1 }, lvl: { type: 'short', value: 3 } }, { id: { type: 'short', value: 17 }, lvl: { type: 'short', value: 2 } }, { id: { type: 'short', value: 6 }, lvl: { type: 'short', value: 3 } }] } }, RepairCost: { type: 'int', value: 3 } } } }, can_place_on: [], can_destroy: [] } })
       const enchs = item.enchants
       newItem.enchants = enchs
       newItem.repairCost = 3

@@ -168,33 +168,36 @@ function loader (registryOrVersion) {
           }
         }
       } else if (registry.type === 'bedrock') {
-        if (item == null || item.type === 0) return { network_id: 0 }
+        // Air has an id of its own in the item registry, but an empty slot is sent as 0. The rest of
+        // the fields are for 1.26.20+, which writes them for an empty slot too.
+        if (item == null || item.type === 0 || item.name === 'air') {
+          return { network_id: 0, count: 0, metadata: 0, has_stack_id: 0, stack_id: undefined, block_runtime_id: 0, extra: undefined }
+        }
+
+        const extra = {
+          can_place_on: item.blocksCanPlaceOn.map(([name]) => name),
+          can_destroy: item.blocksCanDestroy.map(([name]) => name),
+          blocking_tick: 0,
+          has_nbt: Boolean(hasNBT),
+          nbt: hasNBT ? { version: 1, nbt: item.nbt } : undefined
+        }
 
         if (registry.supportFeature('itemSerializeUsesAuxValue')) {
           return {
-            network_id: item.id,
+            network_id: item.type,
             auxiliary_value: (item.metadata << 8) | (item.count & 0xff),
-            can_place_on: item.blocksCanPlaceOn,
-            can_destroy: item.blocksCanDestroy,
-            blocking_tick: 0,
-            has_nbt: hasNBT,
-            nbt: hasNBT ? { version: 1, nbt: item.nbt } : undefined
+            ...extra
           }
         } else {
+          const hasStackId = serverAuthoritative && item.stackId != null
           return {
             network_id: item.type,
             count: item.count,
             metadata: item.metadata,
-            has_stack_id: serverAuthoritative,
-            stack_id: serverAuthoritative ? item.stackId : undefined,
+            has_stack_id: hasStackId || 0, // a byte until 1.26.20, where false would not be taken as 0
+            stack_id: hasStackId ? item.stackId : undefined,
             block_runtime_id: 0,
-            extra: {
-              can_place_on: item.blocksCanPlaceOn,
-              can_destroy: item.blocksCanDestroy,
-              blocking_tick: 0,
-              has_nbt: hasNBT,
-              nbt: hasNBT ? { version: 1, nbt: item.nbt } : undefined
-            }
+            extra
           }
         }
       }
