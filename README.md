@@ -4,6 +4,13 @@
 
 Represent a minecraft item with its associated data
 
+## About this fork
+
+A fork of [PrismarineJS/prismarine-item](https://github.com/PrismarineJS/prismarine-item) 1.18.0, made for [this Mineflayer fork](https://github.com/HYPExMon5ter/mineflayer) and tested up to Java 26.4. On 1.20.5 and newer, where items are made of components:
+
+ * `item.enchants` is the documented `{ name, lvl }[]`, for tools and enchanted books. It was the raw component, which made `prismarine-block`'s dig time throw for enchanted tools.
+ * Setting `enchants`, `repairCost`, `customName` or `customLore` changes the item sent to the server. These edits were dropped.
+
 ## Usage
 
 ```js
