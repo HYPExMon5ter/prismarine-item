@@ -12,6 +12,8 @@ export class Item {
   metadata: number;
   nbt: Tags[TagType] | null;
   stackId: number | null;
+  /** Bedrock 1.16.220+: the block state a block item places, as the server sent it */
+  blockRuntimeId?: number;
   name: string;
   displayName: string;
   stackSize: number;

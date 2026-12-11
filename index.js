@@ -197,7 +197,7 @@ function loader (registryOrVersion) {
             has_stack_id: hasStackId || 0, // a byte until 1.26.20, where false would not be taken as 0
             stack_id_type: hasStackId ? 'item_stack_net_id' : undefined, // only written on 1.26.20 and 1.26.30
             stack_id: hasStackId ? item.stackId : undefined,
-            block_runtime_id: 0,
+            block_runtime_id: item.blockRuntimeId ?? 0,
             extra
           }
         }
@@ -243,6 +243,7 @@ function loader (registryOrVersion) {
           return item
         } else {
           const item = new Item(networkItem.network_id, networkItem.count, networkItem.metadata, networkItem.extra.nbt?.nbt, networkItem.stack_id, true)
+          if (networkItem.block_runtime_id) item.blockRuntimeId = networkItem.block_runtime_id
           if (networkItem.extra.can_place_on.length > 0) item.blocksCanPlaceOn = networkItem.extra.can_place_on
           if (networkItem.extra.can_destroy.length > 0) item.blocksCanDestroy = networkItem.extra.can_destroy
           return item

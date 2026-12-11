@@ -73,6 +73,11 @@ for (const { minecraftVersion } of versions) {
         const item = Item.fromNotch(Item.toNotch(make('stick'), false))
         expect(Item.toNotch(item)).toMatchObject({ has_stack_id: 0, stack_id: undefined })
       })
+
+      it('keeps the block state the server sent', () => {
+        const networkItem = { ...Item.toNotch(make('stone')), block_runtime_id: 1234 }
+        expect(Item.toNotch(Item.fromNotch(networkItem)).block_runtime_id).toBe(1234)
+      })
     }
   })
 }
